@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonic Fontiers - Aureal sound design</title>
+    <meta name="descrption" content="Aureal sound Design - 3D music & spatial audio porfolio (modern dark theme).">
+    <link rel="stylesheet" href="/sonic-frontiers/tech.html">
+       <style>
+        :root{
+            --bg:navy;
+            --panel:#0f1115;
+            --accent:#6ee7f9;
+            --accent-2:#7c3aed;
+            --muted:#9aa3b2;
+            --glass: rgba(255,255,255,0.04);
+            --glass-2: rgba(124,58,237,0.06);
+            --radius:14px;
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin: 0;
+            font-family: Inter,system-ui,-apple-system,Segeo UI,Roboto,"Helvetica Neue",Arial;
+            background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.06), transparent 6%),
+                        radial-gradient(900px 400px at 90% 80%, rgba(110,231,249,0.04), transparent 8%),
+                        var(--bg);
+            color: #e6eef6;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            overflow-x:hidden;
+        }
+
+        .starfield{position:fixed;inset:0;z-index:0;pointer-events:none;}
+        .star{position:absolute;background:rgba(255,255,255,0.9);border-radius:50%;box-shadow:0 0 8px rgba(110,231,249,0.12)}
+
+        header{position:relative;z-index:5;padding:28px 36px;display:flex;align-items:center;justify-content:space-between;}
+        .brand{display:flex;gap:12px;align-items:center}
+        .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight: 800;color:#041017;box-shadow:0 6px 20px rgba(124,58,237,0.18);}
+        .brand h1{font-size:16px;margin:0}
+        .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+        .nav{display:flex;gap:16px}
+        .nav-link{color:var(--muted);text-decoration:none;font-weight:600;font-size:13px;padding:8px 10px;border-radius:8px}
+        .nav-link:hover{color:var(--accent);background:rgba(255,255,255,0.02)}
+
+        .hero{padding:48px 36px 80px; display: grid;grid-template-columns:1fr 420px;gap:28px;align-items: center;position:relative;z-index:3}
+        .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:2px;padding:36px;backdrop-filter:blur(6px);box-shadow:0 10px 40px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,255.0.03)}
+        .kicker{display:inline-block;padding:6px 10px;border-radius:999px;font-size: 12px;background: linear-gradient(90deg, rgba(124,58,237,0.14), rgba(110,231,249,0.06)); color: var(--accent);font-weight:700;}
+        h2{margin:14px 0 10px;font-size:36px;line-height:1.02;letter-spacing:-0.02em}
+        .lead{color:var(--muted);font-size:15px;line-height:1.6}
+
+        .cta-row{margin-top: 22px;display:flex;gap:12px}
+        .btn{padding:12px 16px;border-radius:12px;font-weight: 700;border:0;cursor:pointer}
+        .btn:hover{background:linear-gradient(#ff00ff, #00ffff);-webkit-background-clip:text;background-clip:text;color:transparent;}
+        .btn-prmary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#041017}
+        .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--accent);}
+
+        .stats{display:flex;gap:12px;margin-top:18px}
+        .stat{background:var(--glass);padding:10px 12px;font-weight:700;font-size:13px;}
+
+        .side-panel{display:flex;flex-direction:column;gap: 18px;}
+        .project-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03)}
+        .project-card h3{margin:0 0 8px;font-size:16px}
+        .project-card p{margin:0;color:var(--muted);font-size: 13px;}
+
+        section{padding:40px 36px}
+        .grid{display: grid;gap:18px;}
+
+        .features{grid-template-columns:repeat(4,1fr)}
+        .feature{background:linear-gradient(180deg, rgba(124,58,237,0.03), rgba(110,231,249,0.02));padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+        .feature h4{margin:0 0 6px}
+        .feature p{margin:0;color:var(--muted);font-size:13px}
+
+        .projects{grid-template-columns:repeat(3,1fr)}
+        .project{background:linear-gradient(180deg, rgba(124,58,237,0.03), rgba(110,231,249,0.02));padding:16px;border-radius:12px;border:1px solid rgba(255, 255,255,0.03)}
+        .project .meta{display: flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+        .project h3{margin:0}
+
+        .process{display:flex;gap:12px}
+        .step{flex:1;padding:18px;border-radius:12px;background:var(--panel);border:1px solid rgba(255,255,255,0.03)}
+        .step h4{margin-top:0}
+
+        .tech{display:flex;gap:10px;flex-wrap:wrap}
+        .tech .badge{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.02);font-weight:700;color:var(--muted); font-size:13px;}
+
+        .testimonials{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+        .testimonial{background:linear-gradient(180deg,rgba(255,255,255,0.01), transparent);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+        .quote{color:var(--muted);font-size:14px}
+        .auth{margin-top:10px;font-weight:700;}
+
+        .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
+        .contact-care{padding:18px;border-radius:12px;background:linear-gradinet(180deg,rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.03)}
+        .field{display:flex;flex-direction:column;margin-bottom:10px}
+        input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px;border-radius:8px;color:inherit}
+
+        footer{padding:26px 36px;border-top:1px solid rgba(255,255,255,0.02);display:flex;justify-content: space-between;align-items:center}
+
+        @media (max-width:980){
+            .hero{grid-template-columns:1fr}
+            .projects{grid-template-columns:repeat(2,1fr)}
+            .features{grid-template-columns:repeat(2,1fr)}
+            .testimonials{grid-template-columns:1fr}
+            .contact-grid{grid-template-columns:1fr}
+        }
+
+        @media (max-width:520px){
+            header{padding:16px}
+            .hero{padding:22px}
+            h2{font-size:26px}
+            .projects{grid-template-columns:1fr}
+
+        }
+        .accent-line{height:3px;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:64px;margin-top:8px}
+    </style>
+</head>
+<body>
+    <div class="starfield" aria-hidden="true"></div>
+
+    <header>
+        <div class="brand">
+            <div class="logo">DAV</div>
+            <div>
+                <h1>Aureal Sound Design</h1>
+                <p>Modern 3D Music Portfolio</p>
+            </div>
+        </div>
+
+        <nav aria-label="primary navigation">
+            <a class="nav-link" href="/sonic-frontiers/work.html">Work</a>
+            <a class="nav-link" href="/sonic-frontiers/process.html">Process</a>
+            <a class="nav-link" href="/sonic-frontiers/tech.html">Tech</a>
+            <a class="nav-link" href="/sonic-frontiers/contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-card">
+                <span class="kicker">AUREAL SOUND DESIGN</span>
+                <h2>Crafting Immersive Audio Experiences in 3D</h2>
+                <p class="lead">We design next-generation, object-based audio that transforms sound into a dynamic, spatial environment - ideal for games, VR, and interactive installations.</p>
+
+                <div class="cta-row">
+                    <button class="btn btn-primary" onclick="location.href='#contact'">Start a project</button>
+                    <button class="btn btn-ghost"  onclick="location.href='#work'">View Portfolio</button>
+                </div>
+
+                <div class="stats">
+                    <div class="stat">7.11 Channel Support</div>
+                    <div class="stat">48k Sample Rate</div>
+                    <div class="stat">90% Positional Accuracy</div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <div style="display: flex;gap:12px;align-items:center">
+                        <div style="flex:1">
+                            <small style="color:var(--muted);">Featured project</small>
+                            <h3 style="margin:6px 0 0">Echoes of Aethel - interactive showcase</h3>
+                            <p style="margin:6px 0 0;color:var(--muted)">Object-based audio in a dense ambient world. Sound evolves based on listener proximity to virtual objects.</p>
+                        </div>
+                        <div style="width: 100px; height:80px;background: linear-gradient(135deg,var(--accent-2),var(--accent));border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#041017">S</div>
+                    </div>
+                </div>
+            </div>
+            <aside class="side-panel">
+                <div class="project-card">
+                    <h3>Void Diver - Spatial Demo</h3>
+                    <p>Prof-of-concept focusing on binaural and ambisonic mixing for extreme verticality (zero-g & deep-sea navigation cues).</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>Services</h3>
+                    <p style="color:var(--muted);margin-top:8px">3D Sound Design . Interactive Music Scoring . VR Audio . Acoustic Consultation</p>
+                </div>
+            </aside>
+        </section>
+
+        <section id="work">
+            <div style="display:flex;justify-content:space-between;align-items:end">
+                <div>
+                    <h2 style="margin:0;">Featured Work</h2>
+                    <div class="accent-line"></div>
+                </div>
+            </div>
+            <div class="grid projects" style="margin-top:18px">
+                <article class="project">
+                    <div class="meta"><strong>Echoes of Aethel</strong><span> Interactive</span></div>
+                    <h3>Dynamic object-based soundscape</h3>
+                    <p class="lead" style="margin-top:8px;color:var(--muted)">Critical acclaim for a dynamic layer that increases player immersion through proximity-aware audio objects.</p>
+                </article>
+            
+                <article class="project">
+                    <div class="meta"><strong>Void Diver</strong><span> Spatial demo</span></div>
+                    <h3>Binaural & Ambisonic mixing</h3>
+                    <p class="lead" style="margin-top:8px;color:var(--muted)">Vertical audio cues to guide navigation in zero-gravity or deep-sea environments.</p>
+                </article>
+            
+                <article class="project">
+                    <div class="meta"><strong>Procedural City</strong><span> Adaptive Score</span></div>
+                    <h3>procedural music reacting to player state</h3>
+                    <p class="lead" style="margin-top:8px;color:var(--muted)">Music adapts to player actions, location and emotional state for cinematic tension.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="process">
+            <h2 style="margin: 0 0 10px">our process</h2>
+            <div class="process">
+                <div class="step">
+                    <h4>Conceptualization</h4>
+                    <p class="lead" style="color:var(--muted)">Define spatial audio goals, emotional tone and platform requirements.</p>
+                </div>
+                <div class="step">
+                    <h4>3D Sound Design</h4>
+                    <p class="lead" style="color:var(--muted)">Composition, recording and creation of spatialized audio assets.</p>
+                </div>
+                <div class="step">
+                    <h4>Integration & Iteration</h4>
+                    <p class="lead" style="color:var(--muted)">Implement assets in-engine and iterative playtesting in 3D space.</p>
+                </div>
+                <div class="step">
+                    <h4>Final Mix & QA</h4>
+                    <p class="lead" style="color:var(--muted)">Performance tuning and cross-platform delivery (Dolby Atoms / DTS:X where required).</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech">
+            <h2 style="margin:0 0 10px">Technologies We Master</h2>
+            <div class="tech" style="margin-top: 12px;">
+                <span class="badge">Unreal Engine (MetaSounds</span>
+                <span class="badge">Unity (FMOD/Wwise)</span>
+                <span class="badge">Wwise</span>
+                <span class="badge">FMOD</span>
+                <span class="badge">Dolby</span>
+                <span class="badge">Ambisonics</span>
+            </div>
+
+            <div class="grid features" style="margin-top: 20px;">
+                <div class="feature"><h4>VR Immersion</h4><p>Deepening presence and realism in headset experiences.</p></div>
+                <div class="feature"><h4>Interactive Gaming</h4><p>Responsive and adaptive soundtracks for gameplay systems.</p></div>
+                <div class="feature"><h4>Spatial Installations</h4><p>Public sound art & multi-speaker installations.</p></div>
+                <div class="feature"><h4>Precision Mixing</h4><p>Object-based mixing and pinpoint positional accuracy.</p></div>
+            </div>
+        </section>
+        
+        <section id="testimonials">
+            <h2 style="margin:0 0 10px">Client Testimonials</h2>
+            <div class="testimonials" style="margin-top:12px">
+                <div class="testimonial">
+                    <p class="quote">"Aureal Sound Design didn't just deliver audio; they built a world. The positional accuracy elevated our VR title's immersion factor tenfold."</p>
+                    <div class="auth">- C.Evans, Director at Nova Interactive</div>
+                </div>
+                <div class="testimonial">
+                    <p class="quote">"Their technical mastery of Wwise integration saved us weeks of development time. The adaptive music score is a masterpiece."</p>
+                    <div class="auth">- M. Chen, Lead Developer at Nexus Games</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 style="margin:0 0 10px">Let's Create Your Next Sonic Universe</h2>
+            <div class="contact-grid" style="margin-top:14px">
+                <div class="contact-card">
+                    <p class="lead" style="color:var(--muted)">We offer a free initial 30-minute consultation to scope your spatial audio needs and technical requirements.</p>
+
+                    <div style="margin-top:12px">
+                        <strong>Email</strong>
+                        <div style="color:var(--muted);margin-bottom:10px">hello@aurealsound.com</div>
+                        <strong>Phone</strong>
+                        <div style="color:var(--muted);margin-bottom:10px">+1 (555) 3D-AUDIO</div>
+                        <strong>location</strong>
+                        <div style="color:var(--muted)">San Francisco, CA (Remote services available)</div>
+                    </div>
+                </div>
+
+                <form class="contact-card" onsubmit="event.preventDefault();sendContact()">
+                    <div class="field">
+                        <label for="name">Your name</label>
+                        <input id="name" required placeholder="Jane Doe">
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" type="email" required placeholder="you@example.com">
+                    </div>
+                    <div class="field">
+                        <label for="message">Tell us about our project</label>
+                        <textarea id="message" rows="5" placeholder="Short description..."></textarea>
+                    </div>
+                    <div style="display:flex;gap:8px;justify-content:flex-end">
+                        <button class="btn btn-ghost" type="reset">Reset</button>
+                        <button class="btn btn-primary" type="submit">Send message</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div style="display: flex;gap:12px;align-items:center">
+            <div class="logo" style="width:36px;height:26px;font-size:14px">DAV</div>
+            <div style="color:var(--muted)">@ <span id="year"></span>Aureal Sound Design</div>
+        </div>
+        <div style="color:var(--muted)">Built with care . Modern 3D music portfolio</div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        (function(){
+            const container = document.querySelector('.starfield');
+            const count = Math.max(60, Math.floor(window.innerWidth / 12));
+            for(let i=0;i<count;i++){
+                const s = document.createElement('div');
+                s.className = 'star';
+                const size = Math.random()*2.8 + 0.6;
+                s.style.width = s.style.height = size+'px';
+                s.style.left = (Math.random()*100)+'%';
+                s.style.top = (Math.random()*100)+'%';
+                s.style.opacity = (0.3 + Math.random()*0.8).toFixed(2);
+                s.style.transform = 'translateZ(0)';
+                container.appendChild(s);
+                
+                const dur = 3 + Math.random()*6;
+                s.animate([{opacity:s.style.opacity},{opacity:0.05+Math.random()*0.6},{opacity:s.style.opacity}],{duration:dur*1000,iterations:Infinity});
+            }
+        })();
+
+        function sendContact(){
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            if(!name || !email) return alert('please enter name and email.');
+
+            alert('Thanks '+name+' ! Your message was sent. We\'ll reach out to '+email+'.');
+            document.querySelector('form').reset();
+        }
+
+        document.querySelectorAll('a.nav-link').forEach(a=>{
+            a.addEventListener('click',e=>{
+                e.preventDefault();
+                const id = a.getAttribute('href').slice(1);
+                document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+            })
+        })
+
+        const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if(mq.matches){
+            document.querySelectorAll('.star').forEach(s=>s.getAnimation().forEach(a=>a.cancel()));        
+        }
+
+        window.addEventListener('resize', ()=>{
+            const c = document.querySelector('.starfield');
+            if(c.children.length < 20) location.reload();
+        });
+    </script>
+</body>
+</html>
